@@ -1,0 +1,94 @@
+---
+authors: simon
+---
+
+import Screenshot from "./screenshot";
+
+# Version 3.2.0: More control over your device
+
+Version 3.2.0 adds more detail to your device overview, lets you run shell scripts from the terminal, and gives you new ways to work with files, Screen Mirror, and Android browser tabs.
+
+<head>
+  <meta name="fediverse:creator" content="@yumechan@mastodon.social" />
+</head>
+
+{/* truncate */}
+
+## Get more information at a glance
+
+The device overview now shows the serial number, processor, and kernel version alongside the information that was already there. Processor details include the logical core count and CPU architecture when the device provides them.
+
+<Screenshot
+  src={require("./overview.png").default}
+  alt="Cards showing device info, including name, serial, manufacturer, model, processor info and kernel version"
+/>
+
+## Run shell scripts from the terminal
+
+You can now select a `.sh` file with **Run script** or drop one onto the terminal and choose **Run in current terminal**. The script runs on the connected device, and its output appears in the terminal session.
+
+<Screenshot
+  src={require("./terminal.png").default}
+  alt="A header showing Terminal and buttons including Help, Fullscreen, Clear and Run script"
+/>
+
+## Choose how Screen Mirror handles input
+
+New input-mode options let you choose the mouse and keyboard behavior that works best for your setup:
+
+- **Mouse:** choose five-button absolute mode, single-button absolute mode, or relative mode.
+  - **Five-button absolute mode** is the previous default mode, where all five mouse buttons are forwarded to the device. However, only some apps (mainly cross-platform ones like the Chrome browser) can make use of all five buttons.
+  - **Single-button mode** is the default mode of official Scrcpy client. Only the left button is forwarded to the device, where right-click goes back and middle-click goes home.
+  - **Relative mode** captures the mouse until you press Esc. It works well for games and other applications that require relative mouse movement like Minecraft.
+- **Keyboard:** choose between software input and emulating a hardware keyboard:
+  - **Software** injects keyboard events through Android's APIs, similar to scrcpy's `sdk` mode. It works on most devices but is limited to ASCII and some other characters.
+  - **Emulate hardware** presents a physical HID keyboard to Android using Tango's own UHID implementation, similar to scrcpy's `uhid` mode. It supports all characters and input methods, and can disable the on-screen keyboard. Configure the device's physical keyboard layout to match your computer first; UHID may not work on some older Android versions.
+- **Gamepad:** enable or disable gamepad emulation when supported by your device.
+
+These are Tango's own input implementations, not calls to scrcpy. Our related UHID keyboard work in scrcpy is documented in [Genymobile/scrcpy#4473](https://github.com/Genymobile/scrcpy/pull/4473).
+
+All three input settings can now be changed at any time and take effect immediately, without restarting Screen Mirror. Previously, only the hardware-keyboard mode and gamepad toggle were available in settings, and changes took effect the next time Screen Mirror started. Your choices are still saved for next time.
+
+Thanks to [@allamezon](https://github.com/allamezon) for requesting mouse-button navigation in [ya-webadb#866](https://github.com/yume-chan/ya-webadb/issues/866).
+
+<Screenshot
+  src={require("./input-modes.png").default}
+  alt="Input mode menu showing mouse, keyboard and gamepad options"
+/>
+
+## Drop files to choose an action
+
+Drag files or folders onto Tango to see the actions that are available for the items you dropped:
+
+- **Upload** to the current file-browser tab's folder, one of your favorite folders, or the device's Downloads folder.
+- **Install apps** from `.apk`, `.apks`, `.xapk`, or `.apkm` files.
+- **Run scripts** from `.sh` files when a terminal tab is active.
+
+<Screenshot
+  src={require("./file-drop.png").default}
+  alt="File drag-and-drop actions dialog, showing list of dropped files and applicable actions"
+/>
+
+## Debug browser tabs and WebViews
+
+Chrome DevTools support was already part of Tango; this update makes it faster and more reliable. We reworked browser-target discovery with Puppeteer to reduce refresh delays and improve target-type detection. Favicons are also available in newer browser versions that no longer expose them through the previous approach. You can still inspect pages and WebViews, focus or close tabs, and open a new browser tab from Tango.
+
+## Switch to a newly connected device
+
+When current device is not connected, but another device becomes available, a notification shows its name and offers a **Switch to** button. You can jump straight to that device without going back to the device list, which makes it easier to work with multiple phones or tablets.
+
+<Screenshot
+  src={require("./new-device.png").default}
+  alt="A page showing Mi 11 is unavailable, with a toast showing K70 Pro is now available and a Switch to button"
+/>
+
+## Smaller improvements
+
+- Made Screen Mirror settings more resilient when saving and restoring preferences.
+- Improved file and folder handling behind drag-and-drop uploads.
+
+## End Note
+
+That's it for this release. We hope these updates make managing your Android devices a little smoother.
+
+Have an idea or feedback to share? Let us know on [GitHub](https://github.com/tango-adb/feedback/issues) or join the conversation on our [Discord server](https://discord.gg/26k3ttC2PN)!
