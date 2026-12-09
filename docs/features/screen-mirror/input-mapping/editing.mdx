@@ -1,0 +1,116 @@
+---
+sidebar_position: 2
+---
+
+import mappingEditor from "./mapping-editor.png";
+import profileEditor from "./profile-editor.png";
+
+# Edit input mapping profiles
+
+Open a profile editor from the **Input mapping** block by clicking **Edit profile** on a profile row. The editor opens in a side panel over the screen mirror.
+
+If the profile isn't the active one, opening its editor temporarily activates it so you can test the mappings. Closing the editor restores the profile that was active before.
+
+While the editor is open, the mapping overlay on the mirror becomes interactive. You can hover a marker to highlight it, click a marker to edit it, or drag it to move the mapping. Outside the editor, the overlay is passive and clicks pass through to the device. See [Manage input mapping profiles](./profiles.mdx) for creating profiles and [Input mapping types](./mappings.mdx) for the type-specific options.
+
+<img src={profileEditor} alt="Profile editor with mapping list" width="320" />
+
+## Profile name and reference screen size
+
+The **Profile name** field changes the profile name. Click **Rename** next to the field to apply it.
+
+Every profile has a **Reference screen size**. Mapping positions and sizes are stored in this coordinate system, then scaled to the actual mirror size. This keeps a profile usable on devices with different resolutions.
+
+- New profiles start at `2560 x 1440`.
+- Enter the width and height, then click the checkmark button to apply them.
+- Click **Use current screen size** to copy the resolution of the current screen mirror.
+- When you change the size, existing positions are clamped so they stay inside the new bounds.
+
+:::warning
+
+If the reference size doesn't match the aspect ratio of the device, markers and touches will be offset. Set it to the resolution you used while creating the mappings, or use **Use current screen size** and then adjust the positions.
+
+:::
+
+## Work with mappings
+
+The mapping list shows every mapping in the profile. Each row contains:
+
+- The mapping label: **Mapping name** followed by the type in parentheses when set, otherwise the type and its index.
+- The mapping ID with a copy button.
+- A summary of its bindings.
+- Buttons to edit, duplicate, and delete the mapping.
+
+Hover a row to highlight its marker on the mirror, and hover a marker to highlight its row.
+
+### Add a mapping
+
+Click **Add mapping** and choose a type from the menu. Each item includes a short description. The new mapping is placed in the center of the reference screen and its item editor opens immediately.
+
+### Edit a mapping
+
+Click a row or its marker on the mirror. The item editor replaces the profile editor in the side panel.
+
+At the top you see the mapping type, a description, and the mapping ID. To rename a mapping, set its **Mapping name**. The name is optional, but when set it is used in the mapping list and overlay tooltips. Below that are the common fields, then the settings for the selected type, and **Save** at the bottom.
+
+Changes are saved automatically while you edit. **Save** applies any pending change and returns to the mapping list. Closing the side panel also keeps your changes.
+
+<img
+  src={mappingEditor}
+  alt="Mapping editor for a DirectionPad mapping"
+  width="320"
+/>
+
+### Duplicate a mapping
+
+Click the duplicate button on a mapping row. The copy is inserted directly below the original and receives a new mapping ID and new pointer IDs. This is handy for creating several similar buttons.
+
+### Delete a mapping
+
+Click the delete button and confirm. The mapping is removed from the profile immediately.
+
+## Common mapping options
+
+### Button bindings
+
+**Button bindings** records the keyboard keys, mouse buttons, or mouse wheel that trigger the mapping.
+
+- Double-click the binding field, or click the keyboard button, to start recording.
+- Press a key, mouse button, or scroll the wheel. To record a combination, press the keys together.
+- Release all pressed keys to finish recording. The binding is stored as a chord, so the order of keys doesn't matter.
+- **Escape** is recorded like any other key.
+- Use the cancel button to stop recording without changing the binding, or the clear button to remove the binding.
+- Mouse buttons and wheel are only captured while the pointer is over the binding field.
+
+A mapping can have more than one key in its chord, for example **Ctrl + Shift + A**. Mappings that must work at the same time should use different chords.
+
+### Pointer ID
+
+Each **Pointer ID** represents a virtual finger. One pointer can touch only one position at a time, so mappings that may be pressed together should use different pointer IDs. The editor picks unused IDs when you add or duplicate mappings, but you can change them if a game needs a specific layout.
+
+### Position
+
+**Position** is the touch point in reference-screen coordinates. You can type the X and Y values or drag the marker on the mirror. For mappings with several points, such as Swipe and MultipleTap, each point has its own position.
+
+### Random offset
+
+**Random offset** adds a random displacement in the range `[-offset, +offset]` on each activation. Set both axes to `0` to disable it. A small offset makes repeated taps look more natural.
+
+### Before and after scripts
+
+Mapping types that support script hooks show **Before script** and **After script** text areas. The scripts run around the mapping action. Leave them empty to skip them.
+
+:::warning
+
+Script hooks block the current mapping flow. A slow script can delay the mapping and make input feel laggy.
+
+:::
+
+## Move mappings on the mirror
+
+In edit mode, drag a marker to move the mapping. The position is saved as whole pixels when you release it.
+
+- A simple click on a marker opens its item editor.
+- Swipe and MultipleTap normally show only their first point. When you hover the mapping, drag it, or open its editor, every point appears so you can adjust them. Swipe also draws a line between its points.
+
+You can also set precise positions in the item editor instead of dragging.

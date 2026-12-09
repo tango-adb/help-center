@@ -1,0 +1,26 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Use device": {
+    "message": "Use device",
+    "description": "The label for category Use device in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Screen Mirror": {
+    "message": "Screen Mirror",
+    "description": "The label for category Screen Mirror in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Input Mapping": {
+    "message": "输入映射",
+    "description": "The label for category Input Mapping in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Remote access": {
+    "message": "Remote access",
+    "description": "The label for category Remote access in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Team": {
+    "message": "Team",
+    "description": "The label for category Team in sidebar tutorialSidebar"
+  }
+}

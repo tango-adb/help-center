@@ -22,6 +22,14 @@ pnpm typecheck      # tsc (editor support only, not used in CI)
 - **Blog** (`blog/`) — one directory per post, named `YYYY-MM-DD-slug/`. Post file is `index.mdx`. Images go alongside.
 - **Static assets** — `static/img/` for site-wide assets (logo, favicon).
 
+## Translations
+
+- `docusaurus.config.js` enables `en` (default) and `zh-Hans`; the navbar locale dropdown switches between them.
+- Theme/UI strings live in `i18n/zh-Hans/**` and are generated with `pnpm write-translations --locale zh-Hans`. Edit the `message` fields in those JSON files; re-run the command without `--override` to append keys added by Docusaurus upgrades.
+- Docs and blog content is copied verbatim into `i18n/zh-Hans/docusaurus-plugin-content-docs/current/` and `i18n/zh-Hans/docusaurus-plugin-content-blog/`. The copies are intentionally untranslated: translate them in place under `i18n/zh-Hans/` and keep the English sources under `docs/` and `blog/` untouched.
+- Preview the Chinese site with `pnpm start --locale zh-Hans`. Each locale is a separate dev server: the navbar locale dropdown only works in a production build.
+- Restart the dev server after adding or moving files under `i18n/`; hot-reload will not pick up new locale content correctly. If the generated output still looks stale, run `pnpm clear` before restarting.
+
 ## Blog post format
 
 ```mdx

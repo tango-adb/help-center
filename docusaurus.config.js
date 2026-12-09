@@ -25,7 +25,17 @@ const config = {
   // to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: "en",
-    locales: ["en"],
+    locales: ["en", "zh-Hans"],
+    localeConfigs: {
+      en: {
+        label: "English",
+        htmlLang: "en",
+      },
+      "zh-Hans": {
+        label: "简体中文",
+        htmlLang: "zh-Hans",
+      },
+    },
   },
 
   markdown: {
@@ -128,6 +138,10 @@ const config = {
             label: "Source code",
             position: "right",
           },
+          {
+            type: "localeDropdown",
+            position: "right",
+          },
         ],
       },
       colorMode: {
@@ -156,12 +170,12 @@ const config = {
               },
               {
                 label: "Source code of Tango ADB library",
-                href: "https://github.com/yume-chan/ya-webadb"
+                href: "https://github.com/yume-chan/ya-webadb",
               },
               {
                 label: "Source code of this website",
-                href: "https://github.com/tango-adb/help-center"
-              }
+                href: "https://github.com/tango-adb/help-center",
+              },
             ],
           },
           {

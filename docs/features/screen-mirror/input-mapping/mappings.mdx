@@ -1,0 +1,215 @@
+---
+sidebar_position: 3
+---
+
+import mouseCastSpell from "./mouse-cast-spell.png";
+
+# Input mapping types
+
+The **Add mapping** menu offers 13 mapping types. Most of them share the common options described in [Edit input mapping profiles](./editing.mdx): button bindings, pointer ID, position, random offset, and before/after scripts. This page explains what each type does and the settings that are specific to it.
+
+![Mapping markers for different mapping types](overlay-markers.png)
+
+Markers on the mirror show the binding text and a small icon for the mapping type. Hover a marker in edit mode to see its name, type, description, and mapping ID.
+
+## Basic touch mappings
+
+### SingleTap
+
+Taps one fixed point.
+
+- **Sync mode**: when enabled, the touch is held until the binding is released and the duration setting is ignored. This is useful for buttons that must stay pressed, such as aiming or blocking.
+- **Duration**: how long the touch is held before auto-release, in milliseconds. Only shown when **Sync mode** is off.
+
+**Example**: bind **J** to a normal attack button. With **Sync mode** off, each press taps the button. For a hold-to-block button, enable **Sync mode**.
+
+### RepeatTap
+
+Repeats a tap at one fixed point while the binding is held.
+
+- **Duration**: how long each individual touch lasts, in milliseconds. Keep it shorter than the interval.
+- **Interval**: time between the starts of consecutive touches, in milliseconds.
+
+**Example**: hold **E** to repeatedly pick up items or interact with an object.
+
+### MultipleTap
+
+Taps several points in a fixed sequence. Each entry has its own **Position**, **Duration**, and **Wait**. **Wait** is the delay before that tap begins. Click **Add tap** to add more entries.
+
+**Example**: open a menu, tap a reward, and close the menu with a three-step sequence. Because the taps happen in order on one virtual finger, this type is for sequences rather than simultaneous multi-touch gestures.
+
+### Swipe
+
+Presses at the first waypoint, moves through the other waypoints, and releases after **Duration** milliseconds.
+
+- **Enable randomization**: replaces straight segments with slightly curved paths. This makes each swipe a little different and can look more natural.
+- **Waypoints**: click **Add waypoint** to add points. Drag the waypoints on the mirror or enter their positions in the editor.
+
+**Example**: bind a key to swipe up for scrolling, or use two or more waypoints to turn the camera or draw a pattern.
+
+In edit mode, a Swipe marker shows only its first point until you hover it, drag it, or open its editor. Then all points appear with a line between them.
+
+### DirectionPad
+
+Acts as a virtual joystick or a four-direction pad at a fixed point.
+
+- **Binding mode**:
+  - **Button**: assign a chord to **Up**, **Down**, **Left**, and **Right**. Combining two directions produces diagonal movement.
+  - **Joystick**: choose a gamepad axis for **X axis** and **Y axis**, for analog movement.
+- **Initial duration**: delay before the pad starts moving, in milliseconds. This can help games that miss the first touch.
+- **Max offset**: how far the virtual finger can move from the center along X and Y. Match this to the radius of the on-screen joystick.
+- **Enable randomization**: adds random starting offsets, curved paths, and continuous drift for a more natural touch.
+- **Random distance scale**: minimum and maximum multiplier applied to the distance on each direction change.
+- **Jitter offset**: how far the touch drifts around the target while holding one direction.
+- **Boost key**: while the boost key chord is held, the upward offset is multiplied by **Boost scale**. For example, `2` doubles the upward reach for sprinting.
+
+**Example**: bind **W / A / S / D** to the four directions for movement in a third-person game. Use **Joystick** mode if the game expects an analog stick. Enable **Boost key** and bind **Shift** to sprint.
+
+## Skill and cast mappings
+
+Cast mappings use these **Release mode** settings. **On Press** is only available for MouseCastSpell; PadCastSpell offers **On Release** and **On Second Press**.
+
+- **On Press**: start and release the cast immediately. This is quick cast.
+- **On Release**: start casting on press, then release the skill when the binding is released. This lets you aim before casting.
+- **On Second Press**: the first press starts casting, the second press releases it.
+
+### MouseCastSpell
+
+Casts a skill at **Position** aimed by mouse movement.
+
+- **Center**: the reference point for the cast direction, usually the character position on screen.
+- **Cast no direction**: ignore the direction calculation and simply tap at the cast position. This behaves like a cancelable SingleTap.
+- **Cast radius**: mouse distance at which the skill button reaches its maximum drag. Closer mouse positions scale proportionally.
+- **Drag radius**: the maximum distance the skill button can be dragged in the game's UI.
+- **Initial swipe randomization**: use a curved path for the initial drag instead of a straight line.
+- **Horizontal scale** and **Vertical scale**: calibrate the direction mapping for games with perspective distortion.
+- **Initial duration**: duration of the initial drag before the cast starts, in milliseconds.
+
+**Example**: bind **Q** to a skillshot in a MOBA. With **On Release**, hold **Q**, move the mouse toward the target, then release to cast. Set **Center** to the character's position and adjust the scales if the aim feels too wide or too narrow at the edges of the screen.
+
+<img src={mouseCastSpell} alt="MouseCastSpell settings" width="320" />
+
+### PadCastSpell
+
+Casts a skill aimed with a gamepad stick or direction keys instead of the mouse.
+
+- **Gamepad binding**: use **Button** mode with a direction chord, or **Joystick** mode with gamepad axes.
+- **Block direction pad**: while casting, temporarily block direction-pad mappings so movement input doesn't interfere with aiming.
+- **Drag radius**: the maximum distance the skill button can be dragged in the game's UI.
+- **Enable randomization**: adds a random starting offset and curved slide paths.
+- **Release mode**: **On Release** or **On Second Press**.
+
+**Example**: aim a skill with the right stick while moving with the left stick. Enable **Block direction pad** if moving would otherwise change the aim.
+
+### CancelCast
+
+Moves an active skill cast to a cancel point and releases it.
+
+CancelCast has no type-specific settings. Its position is set by dragging its marker on the mirror in edit mode. It does nothing when there is no active cast.
+
+**Example**: bind **Right Mouse** to CancelCast. While holding an aimed skill, right-click to move the cast indicator to the cancel position and release it.
+
+## First-person and raw input
+
+### Observation
+
+Turns the camera with relative mouse movement while the binding is held.
+
+- **Max radius**: maximum distance the virtual finger can move from its start position. Set it to `0` for no limit.
+- **Sensitivity**: how far the camera turns relative to mouse movement. Higher values turn faster.
+
+**Example**: hold **Right Mouse** to look around in a third-person game, and release it to return the cursor to normal.
+
+### Fps
+
+Toggles first-person mode, where the mouse controls the view and the touch contact is automatically recentered at the screen edges.
+
+- **Sensitivity**: view rotation speed relative to mouse movement.
+- **Max offset**: how far the look contact may move from the FPS start position before recentering. Set an axis to `0` for no local limit.
+- **Touch mode**:
+  - **Single**: reuse the same pointer after recentering.
+  - **Dual**: hand off to another pointer during recentering. This can produce smoother continuous looking.
+- **Interval**: wait before pressing the pointer again after recentering. Only used by single mode, or by dual mode with the **Delay** strategy.
+- **Another pointer ID**: the second pointer used by dual mode. It must differ from the primary pointer.
+- **Strategy** (dual mode):
+  - **Delay**: press the alternate pointer, wait for **Interval**, then lift the old pointer.
+  - **Overlap**: keep both pointers briefly active during recentering.
+- **Interaction**: when enabled, pressing the FPS binding can leave FPS mode to tap an interact, search, or loot button, then press again to close the page and resume looking.
+  - **Interaction pointer ID**: a separate pointer for the interaction tap.
+  - **Open position**: where to tap when leaving FPS mode.
+  - **Close position**: the close button to tap before resuming FPS mode.
+
+**Example**: bind **Tab** to Fps in a shooter. Move the mouse to look around. Use **Dual** mode if the view stutters when the touch recenters. Enable **Interaction** to loot containers without leaving FPS mode permanently.
+
+Change the pointer IDs so that Fps and Fire mappings that run at the same time use different pointers. The editor checks this when you save.
+
+### Fire
+
+Holds a fire touch at **Position** while the binding is held.
+
+- **Preserve FPS control**: keep FPS view control active while firing. This is the usual choice in a shooter.
+- **Sensitivity**: how fast the fire button drags relative to mouse movement when **Preserve FPS control** is off. It is independent from the FPS sensitivity.
+
+**Example**: bind **Left Mouse** to Fire. With **Preserve FPS control** enabled, you can keep aiming with the mouse while holding the fire button.
+
+### RawInput
+
+Switches the mirror into raw input mode, where keyboard and mouse events are sent to Android directly and mapped actions are bypassed.
+
+- **Trigger position**: the position used when raw input mode starts.
+- Press and release the binding to enter raw input mode.
+- In raw input mode, hold the right mouse button for one second to exit.
+- Raw input mode is not available while FPS mode is active.
+
+**Example**: use RawInput to type in a game chat, use a native mouse cursor in a PC-style game, or open an in-game menu. Press the binding to enter, do the task, then hold the right mouse button to return to your mappings.
+
+## Scripts
+
+### Script
+
+Runs a custom script on press, release, or repeatedly while the mapping is held.
+
+- **Pressed script**: runs once when the binding is pressed.
+- **Released script**: runs once when the binding is released.
+- **Held script**: runs repeatedly while the binding is held.
+- **Interval**: delay between **Held script** runs, in milliseconds.
+
+Scripts use Tango's small scripting language, not JavaScript. It supports variables, `if`/`else`, `while`, arithmetic, comparisons, strings, and the commands below. Scripts are parsed and validated before they run; invalid scripts are rejected instead of being executed.
+
+```
+send_key("Home")
+wait(100)
+tap(1, ORIGINAL_W / 2, ORIGINAL_H / 2)
+```
+
+The example above goes to the home screen, waits 100 ms, then taps the center of the reference screen. Put it in **Pressed script**.
+
+**Example**: use **Held script** to repeatedly tap a button while the key is held, or use **Pressed script** to run a fixed combo with `tap`, `swipe`, and `wait`.
+
+#### Script commands
+
+| Command                                                                                                     | Description                                                                    |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `print(values...)`                                                                                          | Writes values to the console for debugging.                                    |
+| `wait(ms)`                                                                                                  | Waits for the given number of milliseconds.                                    |
+| `tap(pointer, x, y, action?)`                                                                               | Touches a point. `action` is `default`, `down`, `move`, or `up`.               |
+| `swipe(pointer, interval, x1, y1, x2, y2, ...)`                                                             | Moves through two or more points, spending the given interval on each segment. |
+| `send_key(name, action?, meta?)`                                                                            | Sends an Android key such as `Home`, `Back`, `Space`, or `A`.                  |
+| `paste_text(text)`                                                                                          | Pastes text into the focused field.                                            |
+| `enter_fps(state)`, `exit_fps()`                                                                            | Enter or leave FPS mode.                                                       |
+| `enter_raw_input()`, `exit_raw_input()`                                                                     | Enter or leave raw input mode.                                                 |
+| `cancel_cast(state)`, `release_cast()`                                                                      | Cancel or release the current cast.                                            |
+| `state_set(key, value)`, `state_get(key, fallback)`, `state_has(key)`, `state_delete(key)`, `state_clear()` | Store values that persist between script runs.                                 |
+
+These values are available inside scripts:
+
+- `ORIGINAL_W` and `ORIGINAL_H`: the reference screen width and height.
+- `CURSOR_X` and `CURSOR_Y`: the current cursor position.
+- `RawInputFlag`: whether raw input mode is active.
+- `FpsModeFlag`: whether FPS mode is active.
+
+:::warning
+
+Scripts can wait, and a slow script keeps its mapping busy. Keep scripts short; long waits and slow loops delay input and can make the mirror feel unresponsive. Scripts have step, wait, string, and state limits to stop runaway programs.
+
+:::

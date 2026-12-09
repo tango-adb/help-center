@@ -1,0 +1,46 @@
+{
+  "link.title.Links": {
+    "message": "链接",
+    "description": "The title of the footer links column with title=Links in the footer"
+  },
+  "link.title.Community": {
+    "message": "社区",
+    "description": "The title of the footer links column with title=Community in the footer"
+  },
+  "link.item.label.Tango Web App": {
+    "message": "Tango Web 应用",
+    "description": "The label of footer link with label=Tango Web App linking to https://tangoapp.dev"
+  },
+  "link.item.label.Sponsor us on OpenCollective": {
+    "message": "在 OpenCollective 上赞助我们",
+    "description": "The label of footer link with label=Sponsor us on OpenCollective linking to https://opencollective.com/ya-webadb"
+  },
+  "link.item.label.Source code of Tango ADB library": {
+    "message": "Tango ADB 库源代码",
+    "description": "The label of footer link with label=Source code of Tango ADB library linking to https://github.com/yume-chan/ya-webadb"
+  },
+  "link.item.label.Source code of this website": {
+    "message": "本网站源代码",
+    "description": "The label of footer link with label=Source code of this website linking to https://github.com/tango-adb/help-center"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/yume-chan/ya-webadb"
+  },
+  "link.item.label.Discord": {
+    "message": "Discord",
+    "description": "The label of footer link with label=Discord linking to https://tangoadb.dev/discord"
+  },
+  "link.item.label.WeChat": {
+    "message": "微信",
+    "description": "The label of footer link with label=WeChat linking to https://tangoadb.dev/wechat"
+  },
+  "link.item.label.Reddit": {
+    "message": "Reddit",
+    "description": "The label of footer link with label=Reddit linking to https://www.reddit.com/r/tango_adb"
+  },
+  "copyright": {
+    "message": "版权所有 © 2021-2026 Tango ADB。使用 Docusaurus 构建。",
+    "description": "The footer copyright"
+  }
+}

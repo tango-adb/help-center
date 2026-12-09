@@ -1,0 +1,57 @@
+---
+sidebar_position: 1
+---
+
+# Manage input mapping profiles
+
+Input mapping turns keyboard, mouse, and gamepad input into touch actions on the device. It is useful for games that only support touch controls.
+
+Open the device page, go to the **Control** tab, and find the **Input mapping** block. A profile is a named set of mappings plus the reference screen size used by their coordinates. You can keep several profiles and switch between them depending on the app or game you are playing.
+
+![Input mapping block with two profiles](profiles.png)
+
+## Where profiles are stored
+
+Profiles are saved in the browser, not in the Android device. The same profile library is shared by every device page in this browser, while the active profile is selected per device.
+
+If you sign in, profiles are also synced with your account:
+
+- **Synced**: profiles are stored locally and have been uploaded to your account.
+- **Saved in this browser**: profiles are stored only in this browser. Sign in to sync them.
+- **Syncing**, **Offline**, and **Sync failed**: the current sync state. If syncing fails, click **Retry**, and hover the error text to see the full message.
+
+When a profile has a sync conflict, Tango keeps a local copy of your changes and shows a notice instead of discarding them. If a remote profile was deleted on another device, the local copy remains available.
+
+## Create a profile
+
+1. In **Input mapping**, click **Add new profile**.
+2. Enter a name and confirm.
+
+The new profile is empty, becomes the active profile, and uses a default reference screen size. Open the profile editor to set the reference size and add mappings. See [Edit input mapping profiles](./editing.mdx).
+
+## Switch the active profile
+
+Click the checkmark button next to a profile to activate it. The circle checkmark marks the currently active profile. Mappings take effect immediately in the screen mirror; you don't need to restart mirroring or the device.
+
+Only one profile is active for a device at a time. If no profile has been selected for a device, Tango uses the first profile in the library.
+
+## Rename, duplicate, and delete
+
+- **Rename profile**: opens a small dialog and updates the profile name. You can also rename the profile inside the profile editor.
+- **Duplicate profile**: creates a copy of the profile, including all mappings, and activates the copy. The copy is named with a `copy` suffix, which you can rename.
+- **Delete profile**: permanently removes the profile and all of its mappings. Tango asks for confirmation first.
+
+## Export and import
+
+Use export and import to back up a profile or move it between browsers and devices.
+
+- **Export profile** downloads the profile as a JSON file named after the profile.
+- **Import** reads a JSON file and creates a profile from it. The profile name is taken from the filename, and the new profile becomes active.
+
+Imported files are validated before they are saved. Invalid JSON, unsupported versions, unknown mapping types, broken scripts, or files larger than 1 MiB are rejected. The exported format contains only the profile configuration; account and sync metadata are not included.
+
+:::tip
+
+To copy a profile to another browser, export it here and use **Import** on the other browser. To use the same profile on several devices in the same browser, activate it on each device; the profile library is shared.
+
+:::

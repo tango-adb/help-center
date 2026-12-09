@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "Tango",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Tango 标志",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Help Center": {
+    "message": "帮助中心",
+    "description": "Navbar item with label Help Center"
+  },
+  "item.label.Blog": {
+    "message": "博客",
+    "description": "Navbar item with label Blog"
+  },
+  "item.label.Source code": {
+    "message": "源代码",
+    "description": "Navbar item with label Source code"
+  }
+}
