@@ -51,7 +51,9 @@ The left, middle, and right buttons have a column each, and the back and forward
 
 <img src={mouseModifierDialog} alt="Add modifier mapping dialog" width="360" />
 
-In the dialog, select one or more modifiers, choose an action, and click **Save**. It offers **Ctrl**, **Shift**, and **Alt** on Windows, plus **Meta** on other systems. A trigger can only be mapped once, so the dialog refuses a combination that already exists. **Save** stays disabled until at least one modifier is selected.
+In the dialog, select one or more modifiers, choose an action, and click **Save**. The modifiers are **Ctrl**, **Shift**, **Alt**, and the system key. The system key is stored the same way on every platform but displayed with its platform name: **Windows** on Windows, **Command** on macOS, and **Super** on Linux. A trigger can only be mapped once, so the dialog refuses a combination that already exists. **Save** stays disabled until at least one modifier is selected.
+
+On Windows, the Windows key only reaches the page in full screen mode. Outside full screen it opens the Start menu instead, so a **Windows + ...** mapping can't trigger; the dialog reminds you about it. See [Keyboard](#keyboard) for the keys and shortcuts that the operating system or browser always handles.
 
 The available actions depend on the mouse mode:
 
