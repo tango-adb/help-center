@@ -2,134 +2,37 @@
 sidebar_position: 3
 ---
 
-import mouseModifierDialog from "./mouse-modifier-dialog.png";
-
 # Control the device
-
-The **Control** tab sends mouse, keyboard, touch, and gamepad input to the device. Each input type has its own block, where you choose how the input is delivered and what it does.
 
 ## Mouse
 
-The mouse inputs are translated to touch events on the device. You can use the mouse to tap, drag, scroll, and zoom.
+The mouse inputs are translated to touch events on the device. You can use mouse to tap, drag, scroll, and zoom.
 
-The **Mouse mode** block configures two separate things: the mode decides how the pointer is delivered to Android, and the mappings decide what each mouse button and wheel direction does.
-
-![Mouse mode block with the button preset and the mappings for each mouse button](mouse-buttons.png)
-
-### Mouse mode
-
-Use the select in the **Mouse mode** block header:
-
-- **Software** (default): Tango sends the pointer position and button state to Android at the same point on the screen. Moving the pointer without pressing a button is sent as hover, so apps that draw a pointer, like Chrome, show it. This mode works on every device.
-- **Emulate hardware mouse**: Tango creates a virtual mouse on the device and sends movement as relative movement, like a real mouse. Click the mirror to capture the pointer, then press **Esc** to release it; the click that captures the pointer isn't sent to the device. Capture keeps the pointer inside the mirror, which is what games with mouse look expect. **Movement sensitivity**, shown only in this mode, scales relative movement between `0.1x` and `2x`.
-
-Both modes use the same button and wheel mappings.
-
-:::note
-
-The mode select is hidden when the device doesn't allow Tango to create virtual input devices, and Tango uses the software mode instead.
-
-:::
-
-### Mouse button preset
-
-The **Mouse button preset** select fills in all button mappings at once:
-
-- **All buttons** (default) keeps the native behavior of a five-button mouse: the left button is a click, and the right, middle, back, and forward buttons send the matching Android mouse buttons.
-- **Single button** keeps the left button as a click and turns the other buttons into navigation and system actions, which is useful when the app ignores extra mouse buttons. Right is **Back**, middle is **Home**, **Shift + middle** is **Overview**, back is **Close panels**, **Shift + back** is **Volume Up**, forward is **Expand notification panel**, and **Shift + forward** is **Volume Down**.
-- **Custom** appears once the mappings no longer match either preset.
-
-A preset is only a starting point. Every mapping can be changed below it, and changing one switches the preset to **Custom**.
-
-### Mouse buttons
-
-The left, middle, and right buttons have a column each, and the back and forward buttons share one row. Each column contains:
-
-- The action for a plain click without modifiers.
-- One row for each modifier combination you added, with its own action and a delete button.
-- The add button in the column header, which opens the **Add modifier mapping** dialog.
-
-<img src={mouseModifierDialog} alt="Add modifier mapping dialog" width="360" />
-
-In the dialog, select one or more modifiers, choose an action, and click **Save**. It offers **Ctrl**, **Shift**, and **Alt** on Windows, plus **Meta** on other systems. A trigger can only be mapped once, so the dialog refuses a combination that already exists. **Save** stays disabled until at least one modifier is selected.
-
-The available actions depend on the mouse mode:
-
-- **Disabled** consumes the button without sending anything.
-- **Tap** (software mode) or **Left button** (hardware mouse mode) is a normal primary click.
-- **Right button**, **Middle button**, **Backward button**, and **Forward button** send Android's own mouse buttons. Browsers and some apps handle them, but most Android apps are designed for touch input and ignore them.
-- **Back**, **Home**, and **Overview** send the navigation keys.
-- **Volume Up** and **Volume Down** press the volume keys.
-- **Expand notification panel**, **Expand settings panel**, and **Close panels** control the notification shade.
-- Wheel columns additionally offer **Scroll up**, **Scroll down**, **Scroll left**, **Scroll right**, and the four swipe actions described below.
-
-### Mouse wheel
-
-The **Mouse wheel preset** select chooses what the wheel does, and the up, down, left, and right columns map each direction individually, with the same modifier rows as the mouse buttons.
-
-![Mouse wheel preset and the mappings for each wheel direction](mouse-wheel.png)
-
-- **Wheel scroll** (default) scrolls the app with the wheel, which is what apps that support a mouse expect.
-- **Touch swipe** moves a virtual finger instead, which produces the same scrolling as a touch drag. Use it for games and apps that only react to touch, and where the wheel seems to do nothing.
-- **Custom** appears when the four raw wheel mappings don't match either preset.
-
-The default action for each direction is **Scroll up**, **Scroll down**, **Scroll left**, or **Scroll right**. On wheel columns you can also choose a swipe action. A swipe direction is the opposite of the wheel direction: scrolling down moves the content up, which a finger does by moving up, so **Wheel Down** maps to **Swipe up**.
-
-The virtual finger touches down where the pointer is and keeps moving while wheel events arrive. It is released after 5 seconds without scrolling, and immediately when you move the mouse, press a mouse button, press a key, or touch the mirror.
-
-**Scroll sensitivity** scales both wheel scrolling and how far the virtual finger moves in swipe mode.
-
-### How mappings are matched
-
-- Matching is exact. A **Ctrl + Left** mapping runs only while **Ctrl** is held, and pressing **Ctrl + Left** never runs the plain left mapping.
-- Modifiers are read when the button is pressed or the wheel turns. Pressing or releasing modifiers while the button is held doesn't change the action.
-- Every trigger that has a mapping is consumed, including **Disabled**, so it never reaches Android. If a button does nothing, check that its action isn't **Disabled**.
-- The plain mapping of a button or wheel direction can't be removed; set it to **Disabled** instead. Rows with modifiers can be removed with their delete button.
-- These settings are saved with the device, so each device keeps its own mouse configuration.
-- While an input mapping profile is active, a mouse button bound in the profile runs the mapping instead of these settings. See [Input mapping](#input-mapping).
-
-:::tip
-
-If right or middle clicks seem to do nothing, the app probably ignores mouse buttons. Map them to **Back**, **Home**, or **Overview**, which every app reacts to.
-
-:::
+Some apps (like Chrome for Android) can also responds to right clicks and mouse wheel, but most apps are only designed for touch input, so all buttons behave like left click.
 
 ## Keyboard
 
 The keyboard inputs are sent to the device as is. Except:
 
-- When in full screen mode, some system-critical keys and shortcuts are handled by local OS and not forwarded to the device, for example:
-  - **Command + Tab** on macOS: Switch between windows.
-  - **Command + Q** on macOS: Quit the current app.
-  - **Windows + L** on Windows: Lock the computer.
-  - **Control + Alt + Delete** on Windows: Open task manager.
-- When not in full screen mode, in additional to the above keys, more keys and shortcuts will be handled by local OS or Web browser, for example:
-  - **Windows** key on Windows: Open Start menu.
-  - **Ctrl/Command + W**: Close current tab.
-  - **Ctrl/Command + N**: Open new browser window.
+* When in full screen mode, some system-critical keys and shortcuts are handled by local OS and not forwarded to the device, for example:
+  * **Command + Tab** on macOS: Switch between windows.
+  * **Command + Q** on macOS: Quit the current app.
+  * **Windows + L** on Windows: Lock the computer.
+  * **Control + Alt + Delete** on Windows: Open task manager.
+* When not in full screen mode, in additional to the above keys, more keys and shortcuts will be handled by local OS or Web browser, for example:
+  * **Windows** key on Windows: Open Start menu.
+  * **Ctrl/Command + W**: Close current tab.
+  * **Ctrl/Command + N**: Open new browser window.
 
 The **Windows/Command/Super** key becomes the Search key on Android (also known as the OS key in some ROMs). To see a list of supported shortcuts, press **Search + /** on the device.
 
-## Keyboard mode
+## Simulate physical keyboard
 
-By default, Tango uses Android's built-in virtual keyboard for sending keyboard inputs. The **Keyboard mode** select in the **Keyboard mode** block chooses between two modes:
+By default, Tango uses Android's built-in virtual keyboard for sending keyboard inputs. When enabled from the **Control** section, Tango can also simulate a physical keyboard, which has the following advantages:
 
-- **Software** (default): the on-screen keyboard shows up when you type.
-- **Emulate hardware**: Tango simulates a physical keyboard, which has the following advantages:
-  - The on-screen virtual keyboard won't show up when you type. This gives you more screen space, but also means you can't type on the device directly.
-  - The keyboard layout is configurable at **Settings → System → Languages and input → Physical keyboard**. You can choose a layout that matches your physical keyboard.
-  - It's more compatible with apps that don't respond to virtual keyboard inputs, including some IMEs and games.
-
-The select is hidden when the device doesn't allow Tango to create virtual input devices.
-
-### Clipboard shortcuts
-
-Tango normally keeps the clipboard in sync automatically. When you turn off syncing in one direction, the **Keyboard mode** block shows a switch for the matching shortcut. Turn it off on the device **Overview** page under **Clipboard syncing** by setting that direction to **Never**.
-
-- **Send device clipboard content to local on Ctrl + C** (**⌘ + C** on macOS): pressing the shortcut copies the device clipboard to the computer instead of sending it to the device.
-- **Send local clipboard content to device on Ctrl + V**: pressing the shortcut sends the computer clipboard to the device and pastes it.
-
-While a switch is off, the shortcut is forwarded to the device like any other key. Both switches are hidden while that direction is set to **Always** or **During screen mirroring**, because Tango already keeps the clipboard in sync in those modes.
+* The on-screen virtual keyboard won't show up when you type. This gives you more screen space, but also means you can't type on the device directly.
+* The keyboard layout is configurable at **Settings → System → Languages and input → Physical keyboard**. You can choose a layout that matches your physical keyboard.
+* It's more compatible with apps that don't respond to virtual keyboard inputs, including some IMEs and games.
 
 ## Touch
 
@@ -137,16 +40,7 @@ If your computer (or tablet) has a touch screen, you can use it to control the d
 
 ## Game controller
 
-Game controllers connected to the computer can be used to control the device. The **Gamepad** block has a single switch, which is on by default:
-
-- **On**: Tango creates a virtual gamepad on the device and forwards the controller input as is. It works in games that support controllers natively, like Minecraft, and emulators like PPSSPP. Rumble from the game is passed on to the controller when the browser supports it.
-- **Off**: controller input isn't sent to the device, so games keep their touch interface. Gamepad bindings in an input mapping profile still receive the controller; only the controls that aren't mapped are dropped.
-
-The switch is hidden when the device doesn't allow Tango to create virtual input devices.
-
-## Input mapping
-
-Games that only support touch controls can still be played with a keyboard, mouse, or gamepad. Input mapping binds those inputs to taps, swipes, joystick movements, and other actions on the screen. See [Manage input mapping profiles](./input-mapping/profiles.mdx) to create and switch profiles, [Edit input mapping profiles](./input-mapping/editing.mdx) for the editor, and [Input mapping types](./input-mapping/mappings.mdx) for every mapping type.
+Game controllers connected to the computer can be used to control the device. The controller inputs are sent to the device as is. It should work in games that support game controllers natively, like Minecraft, and emulators like PPSSPP.
 
 ## App switcher
 
