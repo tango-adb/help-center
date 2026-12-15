@@ -2,50 +2,152 @@
 sidebar_position: 3
 ---
 
-# Control the device
+import mouseModifierDialog from "./mouse-modifier-dialog.png";
 
-## Mouse
+# 控制设备
 
-The mouse inputs are translated to touch events on the device. You can use mouse to tap, drag, scroll, and zoom.
+**控制**页把鼠标、键盘、触摸和游戏手柄的输入发送到设备。每种输入都有自己的区块，你可以在其中选择输入以什么方式发送，以及它会执行什么操作。
 
-Some apps (like Chrome for Android) can also responds to right clicks and mouse wheel, but most apps are only designed for touch input, so all buttons behave like left click.
+## 鼠标
 
-## Keyboard
+鼠标输入会被转换为设备上的触摸事件。你可以用鼠标点击、拖动、滚动和缩放。
 
-The keyboard inputs are sent to the device as is. Except:
+**鼠标模式**区块配置两件互不相同的事：模式决定指针如何发送到 Android，映射决定每个鼠标按键和滚轮方向执行什么操作。
 
-* When in full screen mode, some system-critical keys and shortcuts are handled by local OS and not forwarded to the device, for example:
-  * **Command + Tab** on macOS: Switch between windows.
-  * **Command + Q** on macOS: Quit the current app.
-  * **Windows + L** on Windows: Lock the computer.
-  * **Control + Alt + Delete** on Windows: Open task manager.
-* When not in full screen mode, in additional to the above keys, more keys and shortcuts will be handled by local OS or Web browser, for example:
-  * **Windows** key on Windows: Open Start menu.
-  * **Ctrl/Command + W**: Close current tab.
-  * **Ctrl/Command + N**: Open new browser window.
+![鼠标模式区块，包含按键预设和每个鼠标按键的映射](mouse-buttons.png)
 
-The **Windows/Command/Super** key becomes the Search key on Android (also known as the OS key in some ROMs). To see a list of supported shortcuts, press **Search + /** on the device.
+### 鼠标模式
 
-## Simulate physical keyboard
+使用**鼠标模式**区块标题栏中的下拉框：
 
-By default, Tango uses Android's built-in virtual keyboard for sending keyboard inputs. When enabled from the **Control** section, Tango can also simulate a physical keyboard, which has the following advantages:
+- **软件**（默认）：Tango 把指针位置和按键状态按屏幕上的同一位置发送给 Android。不按键移动指针时发送的是悬停事件，所以会绘制指针的应用（例如 Chrome）会显示光标。这个模式在所有设备上都可用。
+- **模拟硬件鼠标**：Tango 在设备上创建虚拟鼠标，并把移动作为相对移动发送，和真实鼠标一样。点击画面以捕获指针，再按 **Esc** 释放；用于捕获的那次点击不会发送到设备。捕获期间指针会留在画面内，这正是需要鼠标视角的游戏所期望的行为。**移动灵敏度**只在当前模式下显示，可在 `0.1 倍`到`2 倍`之间缩放相对移动。
 
-* The on-screen virtual keyboard won't show up when you type. This gives you more screen space, but also means you can't type on the device directly.
-* The keyboard layout is configurable at **Settings → System → Languages and input → Physical keyboard**. You can choose a layout that matches your physical keyboard.
-* It's more compatible with apps that don't respond to virtual keyboard inputs, including some IMEs and games.
+两种模式共用同一份按键映射和滚轮映射。
 
-## Touch
+:::note
 
-If your computer (or tablet) has a touch screen, you can use it to control the device. The touch inputs are sent to the device as is. Multi-touch is also supported.
+如果设备不允许 Tango 创建虚拟输入设备，模式下拉框会被隐藏，Tango 会改用软件模式。
 
-## Game controller
+:::
 
-Game controllers connected to the computer can be used to control the device. The controller inputs are sent to the device as is. It should work in games that support game controllers natively, like Minecraft, and emulators like PPSSPP.
+### 鼠标按键预设
 
-## Input mapping
+**鼠标按键预设**下拉框会一次性填充所有按键映射：
 
-Games that only support touch controls can still be played with a keyboard, mouse, or gamepad. Input mapping binds those inputs to taps, swipes, joystick movements, and other actions on the screen. See [Manage input mapping profiles](./input-mapping/profiles.mdx) to create and switch profiles, [Edit input mapping profiles](./input-mapping/editing.mdx) for the editor, and [Input mapping types](./input-mapping/mappings.mdx) for every mapping type.
+- **全键模式**（默认）：保持五键鼠标的原生行为，左键是点击，右键、中键、后退键和前进键发送 Android 对应的鼠标按键。
+- **单键模式**：左键仍然是点击，其余按键改为导航和系统操作，适合会忽略额外鼠标按键的应用。右键是**返回**，中键是**主屏幕**，**Shift + 中键**是**切换应用**，后退键是**关闭面板**，**Shift + 后退键**是**音量+**，前进键是**展开通知栏**，**Shift + 前进键**是**音量-**。
+- **自定义**：当映射不再匹配任何一个预设时出现。
 
-## App switcher
+预设只是一个起点。下方的每个映射都可以修改，修改任意一个后预设会变成**自定义**。
 
-On the left side of the screen there is the app switcher. It lists all running apps on the current display (either physical or virtual). You can tap an app to quickly switch to it.
+### 鼠标按键
+
+左键、中键、右键各有一列，后退键和前进键共占一行。每一列包含：
+
+- 不带修饰键时单击的操作。
+- 你添加的每个修饰键组合各占一行，带有自己的操作和删除按钮。
+- 列标题上的添加按钮，用于打开**添加修饰键映射**对话框。
+
+<img src={mouseModifierDialog} alt="添加修饰键映射对话框" width="360" />
+
+在对话框中，选择一个或多个修饰键，选择操作，然后点击**保存**。在 Windows 上可选项是 **Ctrl**、**Shift** 和 **Alt**，其他系统上还包括 **Meta**。同一个触发条件只能映射一次，所以已存在的组合会被拒绝保存。没有选择任何修饰键时**保存**保持禁用。
+
+可用的操作取决于鼠标模式：
+
+- **禁用**会吞掉这个按键，不发送任何内容。
+- **点击**（软件模式）或**鼠标左键**（硬件鼠标模式）是普通的左键点击。
+- **鼠标右键**、**鼠标中键**、**鼠标后退键**和**鼠标前进键**发送 Android 自带的鼠标按键。浏览器和少量应用会处理它们，但大多数 Android 应用是为触摸设计的，会忽略这些按键。
+- **返回**、**主屏幕**和**切换应用**发送导航键。
+- **音量+**和**音量-**按下音量键。
+- **展开通知栏**、**展开设置面板**和**关闭面板**控制通知栏。
+- 滚轮的各列还会额外提供**向上滚动**、**向下滚动**、**向左滚动**、**向右滚动**，以及下面介绍的四种滑动操作。
+
+### 鼠标滚轮
+
+**鼠标滚轮预设**下拉框决定滚轮做什么，上、下、左、右四列分别映射每个方向，并带有和鼠标按键相同的修饰键行。
+
+![鼠标滚轮预设和每个滚轮方向的映射](mouse-wheel.png)
+
+- **滚轮滚动**（默认）：用滚轮滚动应用，这是支持鼠标的应用所期望的行为。
+- **触摸滑动**：改为驱动一根虚拟手指，产生与触摸拖动相同的滚动效果。适用于只响应触摸、滚轮看起来没反应的游戏和应用。
+- **自定义**：当四个基础滚轮映射不再匹配任何一个预设时出现。
+
+每个方向的默认操作是**向上滚动**、**向下滚动**、**向左滚动**或**向右滚动**。滚轮列上还可以选择滑动操作。滑动方向与滚轮方向相反：向下滚动会让内容向上移动，而手指是向上划动来完成它的，所以**滚轮向下**对应**向上滑动**。
+
+虚拟手指在指针所在的位置按下，并在滚轮事件持续到来时一直移动。停止滚动 5 秒后手指会抬起；移动鼠标、按下鼠标按键、按下键盘按键或触摸画面时也会立即抬起。
+
+**滚动灵敏度**同时缩放滚轮滚动和滑动模式下虚拟手指移动的距离。
+
+### 映射的匹配方式
+
+- 匹配是精确的。**Ctrl + 左键**的映射只在按住 **Ctrl** 时生效，而按下 **Ctrl + 左键**也绝不会触发普通的左键映射。
+- 修饰键状态在按键按下或滚轮滚动的那一刻读取。按住按键期间按下或松开修饰键不会改变已执行的操作。
+- 任何有映射的触发条件都会被吞掉，包括**禁用**，因此它不会到达 Android。如果某个按键没有反应，请先确认它的操作不是**禁用**。
+- 按键或滚轮方向的基础映射无法删除，请把它的操作设为**禁用**。带修饰键的行可以用各自的删除按钮移除。
+- 这些设置保存在设备上，所以每台设备会保留自己的鼠标配置。
+- 输入映射配置处于激活状态时，配置中绑定的鼠标按键会执行映射操作，而不是这里的设置。参见[输入映射](#输入映射)。
+
+:::tip
+
+如果右键或中键似乎没有反应，通常是应用忽略了鼠标按键。把它们映射为**返回**、**主屏幕**或**切换应用**，所有应用都会响应这些操作。
+
+:::
+
+## 键盘
+
+键盘输入会原样发送到设备，但有以下例外：
+
+- 在全屏模式下，一些系统级按键和快捷键会由本机操作系统处理，不会转发到设备，例如：
+  - macOS 上的 **Command + Tab**：在窗口之间切换。
+  - macOS 上的 **Command + Q**：退出当前应用。
+  - Windows 上的 **Windows + L**：锁定电脑。
+  - Windows 上的 **Control + Alt + Delete**：打开任务管理器。
+- 不在全屏模式时，除了上面的按键，还有更多按键和快捷键会被本机操作系统或浏览器处理，例如：
+  - Windows 上的 **Windows** 键：打开开始菜单。
+  - **Ctrl/Command + W**：关闭当前标签页。
+  - **Ctrl/Command + N**：打开新的浏览器窗口。
+
+**Windows/Command/Super** 键在 Android 上会变成搜索键（在某些 ROM 中也叫系统键）。要查看支持的快捷键列表，请在设备上按 **搜索 + /**。
+
+## 键盘模式
+
+默认情况下，Tango 使用 Android 内置的虚拟键盘发送键盘输入。**键盘模式**区块中的下拉框可以选择两种模式：
+
+- **软件**（默认）：输入时设备上会弹出屏幕键盘。
+- **模拟硬件**：Tango 模拟一个物理键盘，它有这些优点：
+  - 输入时不会弹出屏幕键盘。你可以获得更大的屏幕空间，但也意味着无法在设备上直接输入。
+  - 键盘布局可以在**设置 → 系统 → 语言和输入法 → 物理键盘**中配置，你可以选择与物理键盘一致的布局。
+  - 对不响应虚拟键盘输入的应用（包括部分输入法和游戏）兼容性更好。
+
+如果设备不允许 Tango 创建虚拟输入设备，这个下拉框会被隐藏。
+
+### 剪贴板快捷键
+
+Tango 通常会保持剪贴板自动同步。当你关闭某个方向的同步后，**键盘模式**区块会显示对应快捷键的开关。在设备的**概览**页中，把**剪贴板同步**里该方向设为**从不**即可。
+
+- **按 Ctrl + C 时发送设备剪贴板到本地**（macOS 上是 **⌘ + C**）：按下快捷键时把设备剪贴板复制到电脑，而不是发送到设备。
+- **按 Ctrl + V 时发送本地剪贴板到设备**：按下快捷键时把电脑剪贴板发送到设备并粘贴。
+
+开关关闭时，快捷键会像其他按键一样转发到设备。当该方向设为**始终**或**开启屏幕镜像时**，这两个开关会被隐藏，因为在这些模式下 Tango 已经自动保持剪贴板同步。
+
+## 触摸
+
+如果你的电脑（或平板）有触摸屏，可以用它来控制设备。触摸输入会原样发送到设备，并且支持多点触控。
+
+## 游戏手柄
+
+连接到电脑的游戏手柄可以用来控制设备。**游戏手柄**区块只有一个开关，默认开启：
+
+- **开启**：Tango 在设备上创建虚拟手柄，并把手柄输入原样转发过去。它对原生支持手柄的游戏（例如 Minecraft）和模拟器（例如 PPSSPP）都有效。浏览器支持时，游戏里的震动也会传递到手柄上。
+- **关闭**：手柄输入不会发送到设备，游戏会保留触摸界面。输入映射配置中的手柄绑定仍然能收到手柄输入，只有未映射的按键会被丢弃。
+
+如果设备不允许 Tango 创建虚拟输入设备，这个开关会被隐藏。
+
+## 输入映射
+
+只支持触摸操作的游戏，也可以用键盘、鼠标或手柄来玩。输入映射把这些输入绑定到屏幕上的点击、滑动、摇杆移动以及其他操作。创建和切换配置参见[管理输入映射配置](./input-mapping/profiles.mdx)，编辑器参见[编辑输入映射配置](./input-mapping/editing.mdx)，所有映射类型的说明参见[输入映射类型](./input-mapping/mappings.mdx)。
+
+## 应用切换器
+
+屏幕左侧是应用切换器，它列出当前显示（物理屏幕或虚拟屏幕）上正在运行的所有应用。点击某个应用即可快速切换过去。
