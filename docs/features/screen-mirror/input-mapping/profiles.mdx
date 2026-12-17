@@ -20,7 +20,7 @@ If you sign in, profiles are also synced with your account:
 - **Saved in this browser**: profiles are stored only in this browser. Sign in to sync them.
 - **Syncing**, **Offline**, and **Sync failed**: the current sync state. If syncing fails, click **Retry**, and hover the error text to see the full message.
 
-When a profile has a sync conflict, Tango keeps a local copy of your changes and shows a notice instead of discarding them. If a remote profile was deleted on another device, the local copy remains available.
+When a profile has a sync conflict, Tango keeps a local copy of your changes and shows a notice instead of discarding them. If a remote profile was deleted on another device, it is removed locally and a notice is shown.
 
 ## Create a profile
 
@@ -29,13 +29,28 @@ When a profile has a sync conflict, Tango keeps a local copy of your changes and
 
 The new profile is empty and becomes the active profile. Its reference screen size is copied from the current screen mirror. If no video is running yet, the new profile starts at `2560 x 1440`; open the profile editor to adjust the size and add mappings. See [Edit input mapping profiles](./editing.mdx).
 
+Profile names must be unique in the library: creating or renaming a profile to an existing name is rejected. Duplicating a profile or importing a file whose name is already taken adds a numeric suffix automatically.
+
 ## Activate a profile or turn input mapping off
 
 Click the radio button next to a profile to activate it. The filled radio button marks the currently active profile. Mappings take effect immediately in the screen mirror; you don't need to restart mirroring or the device.
 
-Only one profile is active for a device at a time. If no profile has been selected for a device, Tango uses the first profile in the library.
+Only one profile is active for a device at a time. If you haven't selected a profile for a device yet, input mapping is off. A matching app can still activate its profile automatically (see below).
 
 To turn input mapping off for a device without deleting anything, select the **Disable** row at the top of the list. While input mapping is disabled, keyboard and mouse input is sent to Android directly and no mappings run. Disabling does not remember the previous profile; activate a profile to turn mapping back on.
+
+## Switch profiles automatically by app
+
+A profile can match one or more apps. While you mirror a device and one of those apps comes to the foreground, Tango activates the matching profile automatically. Profiles without matched apps never switch on their own.
+
+- The **Control** list marks the automatically selected profile with an **Auto** badge.
+- Only apps that can be launched can be matched.
+- If the profile you selected manually matches the foreground app, it stays active even if an earlier profile also matches.
+- Otherwise, if several profiles match the same app, the first one in the list is used. Duplicating a profile does not copy its matched apps.
+- When no profile matches, Tango returns to the profile you last activated manually, or stays off if you haven't selected one. Switching profiles automatically does not change that manual choice.
+- Activating a profile, or selecting **Disable**, overrides matching for the current foreground app only. After you switch to another app, matching applies again.
+
+App matching works while the screen mirror is running, on local and remote devices, and doesn't require signing in. See [Edit input mapping profiles](./editing.mdx) for adding matched apps.
 
 ## Rename, duplicate, and delete
 
@@ -48,12 +63,20 @@ To turn input mapping off for a device without deleting anything, select the **D
 Use export and import to back up a profile or move it between browsers and devices.
 
 - **Export profile** downloads the profile as a JSON file named after the profile.
-- **Import** reads a JSON file and creates a profile from it. The profile name is taken from the filename, and the new profile becomes active.
+- **Import** reads a JSON file and creates a profile from it. The profile name is taken from the filename (with a numeric suffix if that name is already used), and the new profile becomes active.
 
 Imported files are validated before they are saved. Invalid JSON, unsupported versions, unknown mapping types, broken scripts, duplicate mapping IDs, and files larger than 1 MiB are rejected. The exported format contains only the profile configuration; account and sync metadata are not included.
+
+Matched apps are saved and synced with the profile, but they are not included in exported files. After importing a profile on another browser, add its matched apps again.
 
 :::tip
 
 To copy a profile to another browser, export it here and use **Import** on the other browser. To use the same profile on several devices in the same browser, activate it on each device; the profile library is shared.
 
 :::
+
+## Credits
+
+Input mapping profiles are based on [scrcpy-mask](https://github.com/AkiChase/scrcpy-mask), an open-source project by AkiChase. Thanks to its authors and contributors.
+
+Tango's profile file format is developed from scrcpy-mask, and exported files are compatible with scrcpy-mask's import and export feature. Tango-specific extensions such as matched apps are not included in exported files.

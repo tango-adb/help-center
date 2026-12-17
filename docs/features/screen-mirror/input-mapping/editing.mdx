@@ -9,7 +9,7 @@ import profileEditor from "./profile-editor.png";
 
 Open a profile editor from the **Input mapping** block by clicking **Edit profile** on a profile row. The editor opens in a side panel over the screen mirror.
 
-If the profile isn't the active one, opening its editor temporarily activates it so you can test the mappings. Closing the editor restores the profile that was active before; if input mapping was disabled, it is disabled again.
+If the profile isn't the active one, opening its editor temporarily switches to it so you can test the mappings. Closing the editor returns to the profile that was used before; if input mapping was disabled, it stays disabled.
 
 While the editor is open, the mapping overlay on the mirror becomes interactive. You can hover a marker to highlight it, click a marker to edit it, or drag it to move the mapping. Outside the editor, the overlay is passive and clicks pass through to the device. See [Manage input mapping profiles](./profiles.mdx) for creating profiles and [Input mapping types](./mappings.mdx) for the type-specific options.
 
@@ -24,15 +24,30 @@ Every profile has a **Reference screen size**. Mapping positions and sizes are s
 - New profiles copy the size of the current screen mirror, or start at `2560 x 1440` when no video is running.
 - Enter the width and height, then click the checkmark button to apply them.
 - Click **Use current screen size** to copy the resolution of the current screen mirror.
-- When you change the size, existing positions are clamped so they stay inside the new bounds.
+- When you change the size, existing mapping positions, offsets and guide sizes are scaled proportionally to the new reference size, then kept inside the new bounds. This keeps the relative layout instead of pushing mappings to the edges.
 
-If the reference aspect ratio differs from the current video, the editor shows a warning and a **Reset to current video size** button. Mapping positions may not line up until the sizes match.
+If the reference aspect ratio differs from the current video, the editor shows a warning and a **Reset to current video size** button. Use it to scale the profile to the current video size.
 
 :::warning
 
-If the reference size doesn't match the aspect ratio of the device, markers and touches will be offset. Set it to the resolution you used while creating the mappings, or use **Use current screen size** and then adjust the positions.
+If the reference size doesn't match the aspect ratio of the device, markers and touches may be stretched compared with the layout you designed. Set it to the resolution you used while creating the mappings, or use **Use current screen size** to rescale the profile.
 
 :::
+
+## Match apps to a profile
+
+The **Matched apps** list in the profile editor controls automatic switching. When one of these apps is in the foreground, the profile activates by itself. See [Manage input mapping profiles](./profiles.mdx) for how matching interacts with manual activation.
+
+- Click **Manage apps** to open the **Manage matched apps** dialog. Check or uncheck apps and click **Save**.
+- The dialog uses the same search and filters as the **Apps** tab. Only apps that can be launched are listed, grouped into **Running** and **Not running**.
+- Already-added apps are checked and marked **Already added**; uncheck one to remove it when you save.
+- Matches for apps that are not installed on the current device are kept but not listed in the dialog, so they can't be removed there.
+- Installed apps show the current icon and name from the device.
+- Apps are matched by package name.
+- Click the delete button on a list row to remove an app; this also removes matches for apps that are not installed on the current device.
+- An empty list means the profile is only selected manually.
+
+Matched apps are saved and synced with the profile. They are not included when you export or duplicate a profile.
 
 ## Work with mappings
 
@@ -90,7 +105,7 @@ A mapping can have more than one key in its chord, for example **Ctrl + Shift + 
 
 ### Pointer ID
 
-Each **Pointer ID** represents a virtual finger. One pointer can touch only one position at a time, so mappings that may be pressed together should use different pointer IDs. The editor assigns a default pointer ID for each mapping type; duplicates receive unused IDs. You can change the ID if a game needs a specific layout.
+Each **Pointer ID** represents a virtual finger. One pointer can touch only one position at a time. If a mapping is pressed while its pointer ID is already down, the previous touch is lifted first and the new mapping takes over that pointer ID; the interrupted mapping's later moves and release are ignored. Mappings that may be pressed together should therefore use different pointer IDs. The editor assigns a default pointer ID for each mapping type; duplicates receive unused IDs. You can change the ID if a game needs a specific layout.
 
 A Fire mapping that keeps **Preserve FPS control** enabled must use a different pointer ID from the Fps mapping, including its dual-mode alternate pointer. The editor checks this when you save.
 
