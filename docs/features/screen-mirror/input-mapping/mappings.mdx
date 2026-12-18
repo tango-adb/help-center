@@ -76,9 +76,9 @@ Acts as a virtual joystick or a four-direction pad at a fixed point.
 - **Binding mode**:
   - **Button**: assign a chord to **Up**, **Down**, **Left**, and **Right**. Combining two directions produces diagonal movement.
   - **Joystick**: choose a gamepad axis for **X axis** and **Y axis**, for analog movement.
-- **Initial duration**: the duration of the initial slide before the pad responds, in milliseconds. This can help games that miss the first touch.
+- **Initial duration**: the duration of the touch-stabilization jitter around the starting point before the initial slide, in milliseconds. The slide itself to the target always takes 25 ms; set it to `0` to disable the jitter. This can help games that miss the first touch.
 - **Max offset**: how far the virtual finger can move from the center along X and Y, at least 100 px. Match this to the radius of the on-screen joystick; the marker on the mirror is sized to match.
-- **Enable randomization**: adds random starting offsets, curved paths, and continuous drift for a more natural touch.
+- **Enable randomization**: adds random starting offsets, 25 ms eased arc paths for initial slides and direction changes, and continuous drift for a more natural touch.
 - **Random distance scale**: minimum and maximum multiplier applied to the distance on each direction change.
 - **Jitter offset**: how far the touch drifts around the target while holding one direction.
 - **Boost key**: while the boost key chord is held, the upward offset is multiplied by **Boost scale**. For example, `2` doubles the upward reach for sprinting.
@@ -88,7 +88,7 @@ Acts as a virtual joystick or a four-direction pad at a fixed point.
 - **WASD movement**: use **Button** mode and bind **W / A / S / D** to the four directions in a third-person game.
 - **Analog movement**: use **Joystick** mode and select the left stick axes when the game expects an analog stick.
 - **Sprint**: enable **Boost key**, bind **Shift**, and set **Boost scale** to `2`. Hold Shift and Up to reach further in the sprint direction.
-- **Games that miss the first movement**: raise **Initial duration** slightly.
+- **Games that miss the first movement**: raise **Initial duration** slightly to hold the touch with small jitter before the slide starts.
 
 On the mirror, drag the guide handles to change **Max offset**. Hold **Shift** while dragging to keep both axes equal. When boost is enabled, drag the boost marker above the pad to tune **Boost scale**.
 
@@ -109,8 +109,8 @@ Casts a skill at **Position** aimed by mouse movement.
 - **Cast radius**: mouse distance at which the skill button reaches its maximum drag. Closer mouse positions scale proportionally.
 - **Drag radius**: the maximum distance the skill button can be dragged in the game's UI.
 - **Horizontal scale** and **Vertical scale**: calibrate the direction mapping for games with perspective distortion. Only their ratio matters; new mappings start at `7` and `10`.
-- **Initial swipe randomization**: use a curved path for the initial drag instead of a straight line.
-- **Initial duration**: duration of the initial drag before the cast starts, in milliseconds.
+- **Initial swipe randomization**: use a curved path with ease-out timing for the 25 ms initial drag instead of a straight line.
+- **Initial duration**: duration of the touch-stabilization jitter around the cast position before the initial drag, in milliseconds. The initial drag itself always takes 25 ms; set it to `0` to disable the jitter.
 
 **Examples**
 
@@ -131,7 +131,7 @@ Casts a skill aimed with a gamepad stick or direction keys instead of the mouse.
 - **Gamepad binding**: use **Button** mode with a direction chord, or **Joystick** mode with gamepad axes. **Button bindings** separately holds the key that starts the cast.
 - **Block direction pad**: while casting, temporarily block other direction-pad mappings so movement input doesn't interfere with aiming.
 - **Drag radius**: the maximum distance the skill button can be dragged in the game's UI, at least 100 px.
-- **Enable randomization**: adds a random starting offset and curved slide paths.
+- **Enable randomization**: adds a random starting offset, 25 ms eased arc paths when the aim direction changes, and continuous drift.
 - **Release mode**: **On Release** or **On Second Press**.
 
 **Examples**
