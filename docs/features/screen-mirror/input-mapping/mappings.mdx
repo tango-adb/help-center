@@ -168,14 +168,14 @@ Turns the camera with relative mouse movement while the binding is held. The poi
 Toggles first-person mode, where the mouse controls the view and the touch contact is automatically recentered at the edge of its movement range. Press the binding once to enter FPS mode and again to leave it.
 
 - **Sensitivity**: view rotation speed relative to mouse movement, separately for X and Y.
-- **Max offset**: how far the look contact may move from the FPS start position before recentering, at least 100 px. Set an axis to `0` for no local limit.
+- **Max offset**: how far the look contact may move from the FPS start position before recentering, at least 100 px. The movement box is mirrored around the start position, which must lie inside it. Set an axis to `0` for no local limit.
 - **Touch mode**:
-  - **Single**: reuse the same pointer after recentering. **Interval** sets the wait before pressing it again.
+  - **Single**: reuse the same pointer after recentering. **Interval** sets the wait before pressing it again; movement during the wait is buffered and applied after the pointer presses again.
   - **Dual**: hand off to another pointer during recentering. This can produce smoother continuous looking.
 - **Another pointer ID**: the second pointer used by dual mode. It must differ from the primary pointer.
 - **Strategy** (dual mode):
-  - **Delay**: press the alternate pointer, wait for **Interval**, then lift the old pointer.
-  - **Overlap**: keep both pointers briefly active during recentering.
+  - **Delay**: press the alternate pointer, wait for **Interval** while buffering movement, then lift the old pointer and apply the buffered movement.
+  - **Overlap**: press the alternate pointer and keep the old pointer down until the next mouse movement, then move and lift the old pointer and apply the buffered movement to the new pointer.
 - **Interaction**: available in **Dual** mode. It turns the FPS binding into a look/interact toggle: the next press leaves FPS mode and taps **Open position**; pressing again taps **Close position** and resumes looking.
   - **Interaction pointer ID**: a separate pointer for the interaction tap. It must differ from the primary and alternate pointers.
   - **Open position**: where to tap when leaving FPS mode, such as an interact, search, or loot button.
