@@ -77,7 +77,7 @@ The **Mouse wheel preset** select chooses what the wheel does, and the up, down,
 
 The default action for each direction is **Scroll up**, **Scroll down**, **Scroll left**, or **Scroll right**. On wheel columns you can also choose a swipe action. A swipe direction is the opposite of the wheel direction: scrolling down moves the content up, which a finger does by moving up, so **Wheel Down** maps to **Swipe up**.
 
-The virtual finger touches down where the pointer is and keeps moving while wheel events arrive. It is released after 5 seconds without scrolling, and immediately when you move the mouse, press a mouse button, press a key, or touch the mirror. When using **Emulate hardware touchscreen**, moving the mouse without pressing a button does not release the virtual finger.
+Wheel movement is accumulated first; the virtual finger touches down where the pointer is once either direction has moved more than 20 px, slides smoothly to that position over 25 ms, and then follows further wheel events immediately. At the screen edge it lifts and waits for another 20 px of scrolling before touching down again. It is released after 5 seconds without scrolling, and immediately when you move the mouse, press a mouse button, press a key, or touch the mirror. When using **Emulate hardware touchscreen**, moving the mouse without pressing a button does not release the virtual finger.
 
 **Scroll sensitivity** scales both wheel scrolling and how far the virtual finger moves in swipe mode.
 
