@@ -5,72 +5,74 @@ sidebar_position: 2
 import mappingEditor from "./mapping-editor.png";
 import profileEditor from "./profile-editor.png";
 
-# Edit input mapping profiles
+# Edit Input Mapping Profiles
 
-Open a profile editor from the **Input mapping** block by clicking **Edit profile** on a profile row. The editor opens in a side panel over the screen mirror.
+Start screen mirroring, open the **Control** tab, and click **Edit profile** on a profile row in the **Input mapping** block. The editor appears as a side panel over the screen mirror.
 
-If the profile isn't the active one, opening its editor temporarily switches to it so you can test the mappings. Closing the editor returns to the profile that was used before; if input mapping was disabled, it stays disabled.
+If the profile is not currently active, opening its editor temporarily activates it so that you can test mappings. Closing the editor restores the previous selection: the profile that was previously active, or **Disable** if input mapping was disabled.
 
-While the editor is open, the mapping overlay on the mirror becomes interactive. You can hover a marker to highlight it, click a marker to edit it, or drag it to move the mapping. Outside the editor, the overlay is passive and clicks pass through to the device. See [Manage input mapping profiles](./profiles.mdx) for creating profiles and [Input mapping types](./mappings.mdx) for the type-specific options.
+While the editor is open, the mapping overlay on the mirror becomes interactive. Hover over a marker to highlight it, click a marker to edit the mapping, or drag a marker to reposition it. When the editor is closed, the overlay is passive and pointer events pass through to the device. For creating and managing profiles, see [Manage input mapping profiles](./profiles.mdx); for type-specific settings, see [Input mapping types](./mappings.mdx).
 
 <img src={profileEditor} alt="Profile editor with mapping list" width="320" />
 
 ## Profile name and reference screen size
 
-The **Profile name** field changes the profile name. Click **Rename** next to the field to apply it.
+The **Profile name** field edits the profile name. Click **Rename** next to the field to apply the change.
 
-Every profile has a **Reference screen size**. Mapping positions and sizes are stored in this coordinate system, then scaled to the actual mirror size. This keeps a profile usable on devices with different resolutions.
+Each profile has a **Reference screen size**. Mapping positions and dimensions are stored in this coordinate system and scaled to the actual mirror size, allowing the same profile to work across devices with different resolutions.
 
-- New profiles copy the size of the current screen mirror, or start at `2560 x 1440` when no video is running.
+- New profiles copy the size of the current screen mirror, or use `2560 x 1440` when the video size is not available.
 - Enter the width and height, then click the checkmark button to apply them.
 - Click **Use current screen size** to copy the resolution of the current screen mirror.
-- When you change the size, existing mapping positions, offsets and guide sizes are scaled proportionally to the new reference size, then kept inside the new bounds. This keeps the relative layout instead of pushing mappings to the edges.
+- When the size changes, existing mapping positions, offsets, and guide sizes are scaled proportionally to the new reference size and kept within the new bounds. This preserves the relative layout instead of pushing mappings to the edges.
 
-If the reference aspect ratio differs from the current video, the editor shows a warning and a **Reset to current video size** button. Use it to scale the profile to the current video size.
+If the reference aspect ratio differs from the current video, the editor displays a warning and a **Reset to current video size** button. Use it to scale the profile to the current video size.
 
 :::warning
-
-If the reference size doesn't match the aspect ratio of the device, markers and touches may be stretched compared with the layout you designed. Set it to the resolution you used while creating the mappings, or use **Use current screen size** to rescale the profile.
-
+If the reference size does not match the aspect ratio of the device, markers and touch positions may appear stretched relative to the layout you designed. Set the reference size to the resolution used when creating the mappings, or click **Use current screen size** to rescale the profile.
 :::
 
 ## Match apps to a profile
 
-The **Matched apps** list in the profile editor controls automatic switching. When one of these apps is in the foreground, the profile activates by itself. See [Manage input mapping profiles](./profiles.mdx) for how matching interacts with manual activation.
+The **Matched apps** list in the profile editor controls automatic switching. When one of these apps is in the foreground, the profile activates automatically. For how matching interacts with manual selection, see [Manage input mapping profiles](./profiles.mdx).
 
-- Click **Manage apps** to open the **Manage matched apps** dialog. Check or uncheck apps and click **Save**.
+- Click **Manage apps** to open the **Manage matched apps** dialog. Check or uncheck apps, then click **Save**.
 - The dialog uses the same search and filters as the **Apps** tab. Only apps that can be launched are listed, grouped into **Running** and **Not running**.
-- Already-added apps are checked and marked **Already added**; uncheck one to remove it when you save.
-- Matches for apps that are not installed on the current device are kept but not listed in the dialog, so they can't be removed there.
-- Installed apps show the current icon and name from the device.
+- Apps that are already added are checked and labeled **Already added**. Clear a checkbox to remove the app when you save.
+- Matches for apps that are not installed on the current device are retained but are not listed in the dialog.
+- Installed apps display the current icon and name from the device.
 - Apps are matched by package name.
-- Click the delete button on a list row to remove an app; this also removes matches for apps that are not installed on the current device.
-- An empty list means the profile is only selected manually.
+- Click the delete button on a list row to remove an app.
+- An empty list means the profile is selected only manually.
 
-Matched apps are saved and synced with the profile. They are not included when you export or duplicate a profile.
+Matched apps are saved and synchronized with the profile. They are not included when you export or duplicate a profile.
+
+:::tip
+To remove a match for an app that is not installed on the current device, use the delete button on its row in the **Matched apps** list.
+:::
 
 ## Work with mappings
 
 The mapping list shows every mapping in the profile. Each row contains:
 
-- The mapping label: **Mapping name** followed by the type in parentheses when set, otherwise the type and its index.
+- The mapping label: **Mapping name** followed by the type in parentheses when set, or the type and its index otherwise.
 - The mapping ID with a copy button.
 - A summary of its bindings.
 - Buttons to edit, duplicate, and delete the mapping.
 
-Hover or focus a row to highlight its marker on the mirror, and hover a marker to highlight its row.
+Hover or focus a row to highlight its marker on the mirror; hovering a marker highlights its row as well.
 
 ### Add a mapping
 
-Click **Add mapping** and choose a type from the menu. Each item includes a short description. The new mapping is placed in the center of the reference screen and its item editor opens immediately.
+Click **Add mapping** and choose a type from the menu. Each item includes a short description. The new mapping is placed at the center of the reference screen, and its item editor opens immediately.
 
 ### Edit a mapping
 
 Click a row or its marker on the mirror. The item editor opens over the profile editor in the side panel.
 
-At the top you see the mapping type, a description, and the mapping ID. To rename a mapping, set its **Mapping name**. The name is optional, but when set it is used in the mapping list and overlay tooltips. Below that are the common fields, then the settings for the selected type, and **Save** at the bottom.
+At the top are the mapping type, description, and mapping ID. To rename a mapping, enter a value in **Mapping name**. The name is optional; when set, it is used in the mapping list and overlay tooltips. The common fields follow, then the settings for the selected type, and **Save** at the bottom.
 
-Changes are saved automatically while you edit. **Save** applies any pending change and returns to the mapping list. Closing the side panel also keeps your changes.
+Changes are saved automatically while you edit. **Save** applies any pending changes and returns to the mapping list. Closing the side panel also keeps your changes.
 
 <img
   src={mappingEditor}
@@ -80,7 +82,7 @@ Changes are saved automatically while you edit. **Save** applies any pending cha
 
 ### Duplicate a mapping
 
-Click the duplicate button on a mapping row. The copy is inserted directly below the original, receives a new mapping ID and new pointer IDs where the type has them, and is offset by 50 px (up or left near the screen edges) so it isn't hidden under the original. This is handy for creating several similar buttons.
+Click the duplicate button on a mapping row. The copy is inserted directly below the original, receives a new mapping ID and new pointer IDs where the type uses them, and is offset by 50 px (upward or leftward near the screen edges) so it is not hidden beneath the original. This is useful when creating several similar buttons.
 
 ### Delete a mapping
 
@@ -88,7 +90,7 @@ Click the delete button and confirm with **Confirm delete?**. Choose **Cancel** 
 
 ## Common mapping options
 
-Not every type shows every field. For example, Fps has no random offset or script hooks, RawInput adds only a trigger position, and CancelCast has only button bindings and script hooks.
+Not every type shows every field. For example, Fps does not have random offset or script hooks, RawInput adds only a trigger position, and CancelCast has only button bindings and script hooks.
 
 ### Button bindings
 
@@ -96,65 +98,63 @@ Not every type shows every field. For example, Fps has no random offset or scrip
 
 - Double-click the binding field, or click the keyboard button, to start recording.
 - Press a key, mouse button, or scroll the wheel. To record a combination, press the keys together.
-- Release all pressed keys to finish recording. The binding is stored as a chord, so the order of keys doesn't matter.
+- Release all pressed keys to finish recording. The binding is stored as a chord, so key order does not matter.
 - **Escape** is recorded like any other key.
 - Use the cancel button to stop recording without changing the binding, or the clear button to remove the binding.
-- Mouse buttons and wheel are only captured while the pointer is over the binding field.
+- Mouse buttons and wheel events are captured only while the pointer is over the binding field.
 
-A mapping can have more than one key in its chord, for example **Ctrl + Shift + A**. Mappings that must work at the same time should use different chords.
+A mapping can contain multiple keys in its chord, such as **Ctrl + Shift + A**. Mappings that may be triggered simultaneously should use different chords.
 
 ### Pointer ID
 
-Each **Pointer ID** represents a virtual finger. One pointer can touch only one position at a time. If a mapping is pressed while its pointer ID is already down, the previous touch is lifted first and the new mapping takes over that pointer ID; the interrupted mapping's later moves and release are ignored. Mappings that may be pressed together should therefore use different pointer IDs. The editor assigns a default pointer ID for each mapping type; duplicates receive unused IDs. You can change the ID if a game needs a specific layout.
+Each **Pointer ID** represents one virtual finger. A pointer can touch only one position at a time. If a mapping is pressed while its pointer ID is already down, the previous touch is lifted first and the new mapping takes over that pointer ID; later moves and the release from the interrupted mapping are ignored. Mappings that may be pressed together should therefore use different pointer IDs. The editor assigns a default pointer ID for each mapping type and allocates unused IDs to duplicates. You can change the ID when a game requires a specific layout.
 
-A Fire mapping that keeps **Preserve FPS control** enabled must use a different pointer ID from the Fps mapping, including its dual-mode alternate pointer. The editor checks this when you save.
+A Fire mapping with **Preserve FPS control** enabled must use a different pointer ID from the Fps mapping, including the alternate pointer used in dual mode. The editor checks this when you save.
 
 ### Position
 
-**Position** is the touch point in reference-screen coordinates. You can type the X and Y integer values or drag the marker on the mirror. For mappings with several points, such as Swipe and MultipleTap, each point has its own position. MouseCastSpell also has a **Center** point for the cast direction, and Fps start positions must be more than 25 px from the top and left edges.
+**Position** is the touch point in reference-screen coordinates. Enter integer X and Y values or drag the marker on the mirror. For mappings with multiple points, such as Swipe and MultipleTap, each point has its own position. MouseCastSpell also has a **Center** point for the cast direction, and Fps start positions must be more than 25 px from the top and left edges.
 
 ### Random offset
 
-**Random offset** adds a random displacement in the range `[-offset, +offset]` on each activation. Set both axes to `0` to disable it. A small offset makes repeated taps look more natural.
+**Random offset** adds a random displacement in the range `[-offset, +offset]` on each activation. Set both axes to `0` to disable it. A small offset makes repeated taps appear more natural.
 
 ### Before and after scripts
 
-Mapping types that support script hooks show **Before script** and **After script** text areas. The scripts run around the mapping action. Leave them empty to skip them.
+Mapping types that support script hooks display **Before script** and **After script** text areas. The scripts run before and after the mapping action. Leave them empty to skip them.
 
 :::warning
-
-Script hooks block the current mapping flow. A slow script can delay the mapping and make input feel laggy.
-
+Script hooks block the current mapping flow. A slow script delays the mapping and can make input feel laggy.
 :::
 
 ## Edit mappings on the mirror
 
-In edit mode, drag a marker to move the mapping. Positions are saved as whole pixels when you release it.
+In edit mode, drag a marker to move the mapping. Positions are stored as whole pixels when you release the marker.
 
-- A simple click on a marker opens its item editor. The editor opens as soon as you press a marker; if you move the pointer by more than a few pixels, the marker is dragged instead of only clicked.
+- A simple click on a marker opens its item editor. The editor opens when you press a marker; if you move the pointer by more than a few pixels, the marker is dragged instead of treated as a click.
 - A crosshair follows the point while you drag a position or resize a guide.
-- Swipe and MultipleTap normally show only their first point. When you hover the mapping, drag it, or open its editor, every point appears. Swipe also draws its path between the points.
-- Dragging the first point of a Swipe or MultipleTap moves the whole gesture, keeping the relative positions of all points. Dragging any other point moves only that point.
-- Markers with an unbound mapping have a red border. The mapping being edited has a blue highlight, and the mapping under the pointer is highlighted too.
+- Swipe and MultipleTap normally show only their first point. When you hover over the mapping, drag it, or open its editor, all points become visible. Swipe also draws its path between points.
+- Dragging the first point of a Swipe or MultipleTap moves the entire gesture and preserves the relative positions of all points. Dragging any other point moves only that point.
+- Markers with an unbound mapping have a red border. The mapping being edited has a blue highlight, and the mapping under the pointer is highlighted as well.
 
 ### Guides and resize handles
 
-Hover a mapping or open its editor to see its guide. While the guide is visible, small handles appear around it:
+Hover over a mapping or open its editor to display its guide. While the guide is visible, small handles appear around it:
 
-- **DirectionPad**: the guide shows **Max offset** on each axis. Drag a side handle to change the width or height. Hold **Shift** to change both axes together. If **Boost key** is enabled, drag the boost marker above the pad to change **Boost scale**.
-- **PadCastSpell**: the circle shows **Drag radius**. Drag a handle to resize it.
-- **Observation**: the circle shows **Max radius** and appears when the radius is greater than `0`. Drag a handle to resize it.
-- **Fps**: the dashed box shows the **Max offset** range when an offset is greater than `0`. Drag a side handle to change it. Hold **Shift** to change both axes together.
-- **MouseCastSpell**: the circle shows **Drag radius**, the purple sector shows **Cast radius**, and the purple dot is the **Center**. Drag the outer handles to change the radii; drag the sector's side handle to change **Horizontal scale** relative to **Vertical scale**. These guides are hidden when **Cast no direction** is enabled.
+- **DirectionPad**: the guide displays **Max offset** on each axis. Drag a side handle to change the width or height. Hold **Shift** to change both axes together. If **Boost key** is enabled, drag the boost marker above the pad to adjust **Boost scale**.
+- **PadCastSpell**: the circle displays **Drag radius**. Drag a handle to adjust the radius.
+- **Observation**: the circle displays **Max radius** and appears when the radius is greater than `0`. Drag a handle to adjust the circle.
+- **Fps**: the dashed box displays the **Max offset** range when an offset is greater than `0`. Drag a side handle to change it. Hold **Shift** to change both axes together.
+- **MouseCastSpell**: the circle displays **Drag radius**, the purple sector displays **Cast radius**, and the purple dot marks the **Center**. Drag the outer handles to change the radii; drag the sector's side handle to change **Horizontal scale** relative to **Vertical scale**. These guides are hidden when **Cast no direction** is enabled.
 
-Hover a handle to see which value it changes. The guide and handles are only shown in edit mode.
+Hover over a handle to see which value it changes. Guides and handles are shown only in edit mode.
 
 ### Keyboard selection
 
 A focused marker is the current overlay selection.
 
-- Click a marker to select it. The marker keeps its selection while its item editor is open.
-- Press the arrow keys to move the selected point by 1 reference pixel. Moving the first point of a Swipe or MultipleTap moves the whole gesture.
+- Click a marker to select it. The marker remains selected while its item editor is open.
+- Press the arrow keys to move the selected point by 1 reference pixel. Moving the first point of a Swipe or MultipleTap moves the entire gesture.
 - Press **Delete** or **Backspace** to open the delete confirmation for the selected marker.
 - Confirming removes the selected waypoint when it is not the first point of a Swipe or MultipleTap. On the first point, or on a mapping with a single point, it removes the whole mapping.
 - After a waypoint is removed, the previous waypoint becomes selected.
