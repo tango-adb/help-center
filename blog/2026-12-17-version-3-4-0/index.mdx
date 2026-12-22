@@ -2,6 +2,8 @@
 authors: simon
 ---
 
+import Screenshot from "./screenshot";
+
 # Version 3.4.0: Input mapping, media controls, and system app controls
 
 <head>
@@ -25,6 +27,11 @@ Learn more in the documentation:
 ## Media controls
 
 Screen Mirror now shows the active media sessions on your device. Open the Media flyout from the bottom-left toolbar to see album art, title, artist, and the source app, with play/pause, previous/next, seekbar controls, and any custom player actions. Click the album art or source app icon and name to bring the app to the foreground. When screen mirroring is forwarding audio, the active session can also be controlled from your browser and system media controls, with a toggle to turn this off.
+
+<Screenshot
+  src={require("./media-panel.png").default}
+  alt="Media panel showing album art, track information, playback controls, custom actions, and the system media controls toggle"
+/>
 
 ## Disable system apps
 
